@@ -9,6 +9,10 @@ _This is part of the [kakao-agent](/blog/about-kakao-agent) project — a loose 
 
 _This flow is being replaced by [kakao-auto-sender](/blog/about-kakao-auto-sender) — an Android app that does the same scheduling, but with run history and logs you can actually read. The Automate flow is still the live one for now._
 
+<div class="ai-summary" markdown="1">
+The post covers the Automate flow that sends kakaotalk news posts, and the work to make it run only inside an 8am to 9pm window with posts spaced evenly by the number of files waiting. The `TimeWindow` block covered the window itself, but keeping track of the day and recalculating the send interval when a new day starts added most of the state. The final flow stores the current day, recalculates `delayMins` on a day change, and pauses outside the window. It still needs testing.
+</div>
+
 ## [kakao-news-automation]
 
 as part of the automation workflow i've been building, i'm using the [Automate](https://llamalab.com/automate/) app by llamalab to run the automation loop. the flow looks at how many files are in the `new` directory, works out when each of them should be sent so they're evenly spaced between the start and stop times, and then sleeps until the next one is due. when it wakes up, it runs a shell script via [Termux](https://termux.dev/en/) + the [Termux Tasker](https://github.com/termux/termux-tasker) plugin, which sends the message to the kakaotalk chatroom. (it started out much simpler - every 40 minutes, run the script - which is the loop in the screenshot below.)

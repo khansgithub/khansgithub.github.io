@@ -7,6 +7,10 @@ layout: post
 
 _This is part of the [end-word](/blog/about-end-word) project — a multiplayer word game built with React and Supabase._
 
+<div class="ai-summary" markdown="1">
+The post covers fixing the host/spectator toggle in end-word, where creating a room forced the host to play as player 1. An opencode/deepseek attempt got about 70% of the way, rewrote the UI, and broke the server logic. Debugging it surfaced the real bug. Switching to spectator emptied the server's `players` array, so switching back to host fell apart. The post also documents two detours, a try/catch decorator refactor and an eslint rabbit hole, that left the playwright tests no more useful for debugging server state.
+</div>
+
 ## [end-word]
 
 in the 끝말잇기/word chain game, a room is created by a host. this makes the host automatically the 1st player in the round. The feature to add was to allow the host to toggle between being a spectator (watch-only) and player. Otherwise creating the room forces the host to play the game too, which is dumb. lol.

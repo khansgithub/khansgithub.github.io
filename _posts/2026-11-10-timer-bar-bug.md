@@ -7,6 +7,10 @@ layout: post
 
 _This is part of the [end-word](/blog/about-end-word) project - a multiplayer word game built with React and Supabase._
 
+<div class="ai-summary" markdown="1">
+Two timer bar bugs in the end-word game surfaced while recording gameplay footage: the bar would randomly freeze for a few seconds and then jump ahead, and submissions made between 1s and 0s remaining were never registered, killing the player instead. The freeze came from a redundant `isSubmitting` boolean that paused only the CSS animation while the `Countdown` kept running. The fix was folding it into the countdown's paused state. The missed submissions came from the timer updating once per second, so the final second was a blind spot; lowering the interval to 90ms (below the ~100ms floor of human reaction time) fixed it.
+</div>
+
 ## the bug
 
 i haven't touched the end-word project in quite some time - however i still have the live version hosted on vercel. i wanted to record some gameplay to put on my github project, when i stumbled on a bug...

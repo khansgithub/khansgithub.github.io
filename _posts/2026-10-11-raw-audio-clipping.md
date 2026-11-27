@@ -7,6 +7,10 @@ layout: post
 
 _This is part of the [remotion-shadowing](/blog/about-remotion-shadowing) project - a tool for building english shadowing lesson videos programmatically, without touching a timeline._
 
+<div class="ai-summary" markdown="1">
+The post covers two audio problems in the remotion-shadowing tool while building a roleplay lesson video. One was background music too short for the scene; the other was an audible clip when fading it out. The short track was fixed by kick-aligning and crossfading a same-BPM regenerated track onto it in Audacity. The extended track then clipped audibly on fade-out in renders but not in Remotion Studio. Ruling out gain smoothing, overlay audio, keyframes, and Audacity's own fade left the cut itself as the cause. It landed on a snare hit full of midrange and high-end content, which cannot fade cleanly to silence. The fix was baking the fade into the audio file with a sweeping low-pass filter and volume filter in ffmpeg.
+</div>
+
 i've been working on a small tool to programmatically build videos, without directly touching a timeline or any video editor tools. it uses [Remotion](https://www.remotion.dev/) and the video is controlled mostly with a `config` object. 
 
 ## extended track

@@ -7,6 +7,18 @@ layout: post
 
 _This is part of the [kakao-agent](/blog/about-kakao-agent) project - a pipeline that transcribes YouTube videos, summarizes them with AI, and posts the result to KakaoTalk._
 
+<div class="ai-summary" markdown="1">
+The post describes **KakaoAgentApp3**, an Android app that keeps the phone's message files in sync with a GitHub repository and handles `agent-messenger` login for the kakaotalk automation.
+
+The automation sends messages from text files on disk. The desktop pipeline pushes those files to GitHub, so the app's job is to pull the branch and copy the repo from its private data folder into a shared folder, mirroring deletes and restores.
+
+It is built with **Kotlin and Jetpack Compose**. `JGit` handles the git actions, and `agent-messenger` login runs through the Termux `RUN_COMMAND` activity. The UI saves credentials for one-click re-auth, needed every few days when the session expires, and reads the passcode from `agent-messenger auth login` so it can be typed into kakaotalk.
+
+Next is automating the branch pull through an activity that can be invoked with `am`, though `git` currently fails to pull while the app runs in the background.
+
+**In short:** the phone-side half of the kakaotalk automation.
+</div>
+
 ## what it is
 
 as part of the kakaotalk messaging automation, there was a need to manage files and configurations on the mobile side. for that, i had ai build an app. the primary function of the app is to ensure the phone has the right files which contain the messages to be automatically pushed. it does this by pulling the latest github branch of a specific repository, to which files are pushed to. the application also provides a graphical interface to authenticate with `agent-messenger` - every few days the authentication expires so the current workaround is to manually redo it.
